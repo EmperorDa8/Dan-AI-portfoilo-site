@@ -68,6 +68,15 @@ export const STUDIO: StudioItem[] = [
     { id: 'mg-the-office', title: 'The Office', cat: 'Motion GFX', model: 'Code-built', kind: 'video', shape: 'tall', client: 'Ziafam', note: 'A small office diorama where tech problems get fixed one by one. The camera pulls back into the "O" of the company name.' },
     { id: 'mg-ndpc', title: 'My reaction to NDPC fines', cat: 'Motion GFX', model: 'Code-built', kind: 'video', shape: 'tall', client: 'Ziafam', note: 'A cartoon boss reacting to real Nigerian Data Protection Act fine figures, in the reaction format that was trending in 2026.' },
 
+    /* Shae — two 9:16 ads for a morning-routine wellness app. Tooling was not
+       recorded, so the badges say so rather than guessing. */
+    { id: 'shae-ad2', title: 'Shae — "What your body needs this morning"', cat: 'Spec ads', model: 'AI video', kind: 'video', shape: 'tall', note: 'A 26s morning told through lock-screen notifications, 06:00 to 09:00: water before coffee, a window to move, four slow breaths, breakfast for your type, ten minutes of light. Five people, one consistent look, and it ends on the wordmark.' },
+    { id: 'shae-ad1', title: 'Shae — "Your morning, your body."', cat: 'Spec ads', model: 'AI video', kind: 'video', shape: 'tall', note: 'A 10s POV cutdown: tea in hand on a sunlit step, with the four-habit protocol laid over it as UI.' },
+
+    /* Short-form character and narrative pieces. */
+    { id: 'napoleon-cafe', title: 'Napoleon at a Paris café', cat: 'Characters', model: 'AI video', kind: 'video', shape: 'tall', note: 'Napoleon in full uniform at a modern street café, talking to camera before a sip of espresso. Native dialogue audio, with a busy Paris street held behind him.' },
+    { id: 'kill-switch-ep1', title: 'Kill Switch — episode 1 (rough cut)', cat: 'Cinematic', model: 'AI video', kind: 'video', shape: 'wide', note: 'A 76s opening scene for a short series: three characters around a podcast table at night, cut across wide, single and over-the-shoulder angles with the same faces held shot to shot.' },
+
     /* Golden Morn — a self-initiated campaign for Nestlé's maize-and-soya
        cereal: one 15s film and six stills. Not commissioned by or affiliated
        with Nestlé; covered by the spec footnote under the grid. Tooling was
