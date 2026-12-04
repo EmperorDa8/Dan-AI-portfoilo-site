@@ -42,10 +42,10 @@ export function Dock() {
         <nav className={`dock${shown ? ' is-shown' : ''}`} aria-label="Hire Dan" aria-hidden={!shown}>
             <span className="dock-label">Hiring?</span>
             <span className="dock-split">
-                <a href="#work" tabIndex={shown ? 0 : -1} onMouseEnter={playTick} onClick={playClick}>
+                <a href="#/build" tabIndex={shown ? 0 : -1} onMouseEnter={playTick} onClick={playClick}>
                     Engineering
                 </a>
-                <a href="#studio" tabIndex={shown ? 0 : -1} onMouseEnter={playTick} onClick={playClick}>
+                <a href="#/motion" tabIndex={shown ? 0 : -1} onMouseEnter={playTick} onClick={playClick}>
                     Creative
                 </a>
             </span>

@@ -61,7 +61,8 @@ export function useSmoothScroll() {
             const link = (ev.target as HTMLElement)?.closest?.('a[href^="#"]') as HTMLAnchorElement | null;
             if (!link) return;
             const id = link.getAttribute('href');
-            if (!id || id === '#') return;
+            // `#/page` is a route, not an element: leave it to the router.
+            if (!id || id === '#' || id.startsWith('#/')) return;
             const el = document.querySelector(id);
             if (!el) return;
             ev.preventDefault();

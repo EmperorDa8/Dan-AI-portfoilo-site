@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { isSoundEnabled, playClick, playTick, setSoundEnabled } from '../sound';
 import { openPalette } from '../lib/palette';
+import { CV_URL } from '../data/profile';
+import { PAGE_HREF, type Route } from '../lib/route';
 
 function useClock() {
     const [time, setTime] = useState('');
@@ -21,7 +23,7 @@ function useClock() {
     return time;
 }
 
-export function Navigation() {
+export function Navigation({ route }: { route: Route }) {
     const [activeSection, setActiveSection] = useState<string | null>(null);
     const [scrolled, setScrolled] = useState(false);
     const [sound, setSound] = useState(isSoundEnabled());
@@ -39,7 +41,7 @@ export function Navigation() {
        pill kept highlighting a section the reader had already scrolled away
        from — including while the hero, above all of them, was in view. */
     useEffect(() => {
-        const sections = ['work', 'studio', 'music', 'bio', 'contact'];
+        const sections = ['bio', 'contact'];
         const onScreen = new Set<string>();
 
         const obs = new IntersectionObserver(
@@ -61,7 +63,10 @@ export function Navigation() {
             if (el) obs.observe(el);
         });
         return () => obs.disconnect();
-    }, []);
+    }, [route]);
+
+    // On a detail page the page itself is the active item.
+    const active = route !== 'home' ? route : activeSection;
 
     const toggleSound = () => {
         const next = !sound;
@@ -71,7 +76,7 @@ export function Navigation() {
 
     return (
         <nav className="site-nav" aria-label="Primary">
-            <a href="#top" className="nav-name" onMouseEnter={playTick}>
+            <a href="#/" className="nav-name" onMouseEnter={playTick}>
                 DAN USMAN
             </a>
 
@@ -108,42 +113,26 @@ export function Navigation() {
                             exit={{ opacity: 0, y: -12 }}
                             transition={{ duration: 0.28, ease: 'easeOut' }}
                         >
-                            <a
-                                href="#work"
-                                className={activeSection === 'work' ? 'active' : ''}
-                                aria-current={activeSection === 'work' ? 'true' : undefined}
-                                onMouseEnter={playTick}
-                                onClick={playClick}
-                            >
-                                Work
-                            </a>
-                            <a
-                                href="#studio"
-                                className={activeSection === 'studio' ? 'active' : ''}
-                                aria-current={activeSection === 'studio' ? 'true' : undefined}
-                                onMouseEnter={playTick}
-                                onClick={playClick}
-                            >
-                                Studio
-                            </a>
-                            <a
-                                href="#bio"
-                                className={activeSection === 'bio' ? 'active' : ''}
-                                aria-current={activeSection === 'bio' ? 'true' : undefined}
-                                onMouseEnter={playTick}
-                                onClick={playClick}
-                            >
-                                About
-                            </a>
-                            <a
-                                href="#contact"
-                                className={activeSection === 'contact' ? 'active' : ''}
-                                aria-current={activeSection === 'contact' ? 'true' : undefined}
-                                onMouseEnter={playTick}
-                                onClick={playClick}
-                            >
-                                Contact
-                            </a>
+                            {(
+                                [
+                                    ['build', PAGE_HREF.build, 'Build'],
+                                    ['motion', PAGE_HREF.motion, 'Motion'],
+                                    ['music', PAGE_HREF.music, 'Music'],
+                                    ['bio', '#bio', 'About'],
+                                    ['contact', '#contact', 'Contact'],
+                                ] as const
+                            ).map(([key, href, label]) => (
+                                <a
+                                    key={key}
+                                    href={href}
+                                    className={active === key ? 'active' : ''}
+                                    aria-current={active === key ? (key === route ? 'page' : 'true') : undefined}
+                                    onMouseEnter={playTick}
+                                    onClick={playClick}
+                                >
+                                    {label}
+                                </a>
+                            ))}
                         </motion.div>
                     )}
                 </AnimatePresence>
@@ -152,6 +141,9 @@ export function Navigation() {
             <div className="nav-meta">
                 <span className="nav-loc">Lagos, NG · Remote</span>
                 <span className="nav-clock">{time}</span>
+                <a href={CV_URL} download className="nav-cv" onMouseEnter={playTick} onClick={playClick}>
+                    CV
+                </a>
                 <button type="button" className="sound-toggle" onClick={openPalette} onMouseEnter={playTick} aria-label="Open command menu">
                     ⌘K
                 </button>

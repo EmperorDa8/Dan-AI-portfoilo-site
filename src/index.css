@@ -5608,3 +5608,273 @@ img, video {
 .hero-grid {
   grid-template-columns: 1fr;
 }
+
+/* ============================================================
+   HOMEPAGE INDEX + DETAIL PAGES
+
+   The homepage is the pitch: a fill-in statement, then three
+   numbered pillars (01 Build, 02 Motion, 03 Music), each a 3D
+   figure over a fan of real thumbnails, one paragraph and one way
+   in. The full evidence lives on #/build, #/motion and #/music.
+   ============================================================ */
+
+/* ---- Fill-in statement ---- */
+.fill-section {
+  padding: 18vh var(--space-gutter) 12vh;
+  max-width: 1560px;
+  margin-inline: auto;
+}
+
+.fill-line {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 6vw, 5.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.fill-line + .fill-line {
+  margin-top: 0.35em;
+}
+
+.fill-em .fill-word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+/* ---- Pillars ---- */
+.pillars {
+  padding: 4vh var(--space-gutter) var(--space-section);
+  max-width: 1560px;
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(4rem, 10vh, 8rem);
+}
+
+.pillar {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  min-height: 72vh;
+}
+
+.pillar.is-flip .pillar-visual {
+  order: 2;
+}
+
+.pillar-visual {
+  position: relative;
+  display: block;
+  aspect-ratio: 5 / 4;
+  border-radius: var(--r-card);
+  background: radial-gradient(70% 70% at 50% 45%, var(--mint), transparent 72%);
+  outline-offset: 6px;
+}
+
+/* Three real thumbnails, fanned like prints on a table; they square up
+   when the pillar is hovered or focused. */
+.pillar-fan {
+  position: absolute;
+  inset: 16% 22% 16% 18%;
+  perspective: 1200px;
+}
+
+.pillar-fan img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--r-card);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-soft);
+  background: var(--surface);
+  transform-origin: 50% 110%;
+  transform: translate3d(calc((var(--k) - 1) * 14%), calc(var(--k) * -3%), calc(var(--k) * 30px))
+    rotate(calc((var(--k) - 1) * 7deg)) rotateY(-8deg);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.pillar-visual:hover .pillar-fan img,
+.pillar-visual:focus-visible .pillar-fan img {
+  transform: translate3d(calc((var(--k) - 1) * 20%), calc(var(--k) * -4%), calc(var(--k) * 40px))
+    rotate(calc((var(--k) - 1) * 4deg)) rotateY(0deg) scale(0.96);
+}
+
+/* The 3D figure floats in front of the prints, desktop only. */
+.pillar-fig {
+  position: absolute !important;
+  inset: auto 0 -6% auto;
+  width: 48%;
+  height: 52%;
+  z-index: 2;
+  filter: drop-shadow(0 18px 30px rgba(35, 35, 31, 0.18));
+}
+
+.pillar-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.pillar-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(3.4rem, 9vw, 8rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  margin: 0.2rem 0 0.8rem;
+}
+
+.pillar-body {
+  margin-top: 1.4rem;
+  max-width: 34rem;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.pillar-list {
+  list-style: none;
+  margin: 1.5rem 0 2.2rem;
+  max-width: 34rem;
+  border-top: 1px solid var(--line);
+}
+
+.pillar-list li {
+  padding: 0.75rem 0 0.75rem 1.6rem;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.pillar-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .pillar {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 2rem;
+  }
+
+  .pillar.is-flip .pillar-visual {
+    order: 0;
+  }
+
+  .pillar-visual {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ---- Detail page header ---- */
+.page-head {
+  padding: calc(var(--space-section) + 4rem) var(--space-gutter) 3rem;
+  max-width: 1560px;
+  margin-inline: auto;
+}
+
+.page-back {
+  display: inline-flex;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--ink-soft);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.page-back:hover {
+  color: var(--accent);
+}
+
+.page-head-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1rem, 3vw, 3rem);
+  align-items: start;
+  margin-top: 2.4rem;
+}
+
+.page-num {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  color: var(--accent);
+  padding-top: 0.4rem;
+}
+
+.page-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(2.8rem, 7.5vw, 6.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  margin-top: 0.8rem;
+}
+
+.page-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.page-lede {
+  margin-top: 1.6rem;
+  max-width: 44rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ---- Next page ---- */
+.page-next {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: var(--space-section) var(--space-gutter);
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+}
+
+.page-next-link {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  text-decoration: none;
+  margin-right: auto;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.page-next-link:hover {
+  color: var(--accent);
+}
+
+.page-next-num {
+  font-family: var(--font-mono);
+  font-size: 0.35em;
+  vertical-align: super;
+  color: var(--accent);
+}
+
+/* The film strip is wide: give it the full width under the prints. */
+.pillar-fig.fig--film {
+  inset: auto 4% -14% 4%;
+  width: auto;
+  height: 38%;
+}

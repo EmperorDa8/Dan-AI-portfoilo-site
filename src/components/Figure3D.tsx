@@ -16,7 +16,7 @@ import * as THREE from 'three';
  * which lazy-imports it when a figure is about to scroll into view.
  */
 
-export type FigureKind = 'ship' | 'calendar' | 'document' | 'film' | 'graph' | 'rings';
+export type FigureKind = 'ship' | 'calendar' | 'document' | 'film' | 'graph' | 'rings' | 'wave';
 
 const INK = '#23231f';
 const ACCENT = '#2f6b60';
@@ -333,6 +333,59 @@ function Rings() {
     );
 }
 
+/* ------------------------------------------------------------------ *
+ * Music — a ring of level bars around a record; a wave of sound runs
+ * round the ring while the record turns
+ * ------------------------------------------------------------------ */
+function Wave() {
+    const group = useRef<THREE.Group>(null);
+    const bars = useRef<(THREE.Mesh | null)[]>([]);
+    const disc = useRef<THREE.Mesh>(null);
+    const COUNT = 28;
+    const R = 1.15;
+
+    useFrame(({ clock }) => {
+        const t = clock.elapsedTime;
+        bars.current.forEach((m, i) => {
+            if (!m) return;
+            const a = (i / COUNT) * Math.PI * 2;
+            const level =
+                0.25 + 0.75 * Math.pow(Math.max(0, Math.sin(a * 2 - t * 2.2)), 2) * (0.6 + 0.4 * rnd(i, 8));
+            m.scale.y = level;
+            m.position.y = (level * 0.9) / 2;
+            (m.material as THREE.MeshBasicMaterial).color.set(level > 0.8 ? ACCENT : PAPER);
+        });
+        if (disc.current) disc.current.rotation.y = t * 0.9;
+        if (group.current) group.current.rotation.y = Math.sin(t * 0.3) * 0.25;
+    });
+
+    return (
+        <group ref={group} rotation={[0.5, 0, 0]} position={[0, -0.25, 0]}>
+            <mesh ref={disc}>
+                <cylinderGeometry args={[0.72, 0.72, 0.05, 48]} />
+                <meshBasicMaterial color={INK} />
+                <Edges color={MUTED} threshold={15} />
+            </mesh>
+            <mesh position={[0, 0.03, 0]}>
+                <cylinderGeometry args={[0.2, 0.2, 0.02, 32]} />
+                <meshBasicMaterial color={ACCENT} />
+            </mesh>
+            {Array.from({ length: COUNT }, (_, i) => {
+                const a = (i / COUNT) * Math.PI * 2;
+                return (
+                    <group key={i} position={[Math.cos(a) * R, 0, Math.sin(a) * R]} rotation={[0, -a, 0]}>
+                        <mesh ref={el => (bars.current[i] = el)}>
+                            <boxGeometry args={[0.07, 0.9, 0.07]} />
+                            <meshBasicMaterial color={PAPER} />
+                            <Edges color={INK} threshold={15} />
+                        </mesh>
+                    </group>
+                );
+            })}
+        </group>
+    );
+}
+
 const SCENES: Record<FigureKind, { node: () => React.JSX.Element; z: number }> = {
     ship: { node: Ship, z: 5.3 },
     calendar: { node: Calendar, z: 4.9 },
@@ -340,6 +393,7 @@ const SCENES: Record<FigureKind, { node: () => React.JSX.Element; z: number }> =
     film: { node: Film, z: 5.7 },
     graph: { node: Graph, z: 5.3 },
     rings: { node: Rings, z: 5.2 },
+    wave: { node: Wave, z: 5.6 },
 };
 
 export default function Figure3D({ kind }: { kind: FigureKind }) {
