@@ -5878,3 +5878,259 @@ img, video {
   width: auto;
   height: 38%;
 }
+
+/* ============================================================
+   SAME BLOOD — the micro-drama, on the Motion page's dark chapter.
+   The scene at phone proportions, then the working files behind it.
+   ============================================================ */
+.sb-section {
+  position: relative;
+  z-index: 1;
+  max-width: 1560px;
+  margin-inline: auto;
+  padding: calc(var(--space-section) + 2rem) var(--space-gutter) var(--space-section);
+}
+
+.sb-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: center;
+}
+
+.sb-player {
+  position: relative;
+  /* Width follows the screen height, so the whole frame and its play button
+     fit without cropping the 9:16 picture. */
+  max-width: 100%;
+  width: min(420px, 74vh * 9 / 16);
+  width: min(420px, 74svh * 9 / 16);
+  aspect-ratio: 9 / 16;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: #000;
+  box-shadow: var(--shadow-lift);
+}
+
+.sb-player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sb-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.9rem;
+  padding: 1.4rem;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: linear-gradient(180deg, transparent 62%, rgba(12, 12, 10, 0.82) 100%);
+}
+
+.sb-play > span:last-child {
+  min-height: 3.2rem;
+  display: grid;
+  align-content: center;
+}
+
+.sb-play small {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.sb-play-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding-left: 0.2rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #16201d;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.sb-play:hover .sb-play-icon {
+  transform: scale(1.08);
+}
+
+.sb-play:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -6px;
+}
+
+.sb-copy .section-title {
+  margin: 0.9rem 0 1.4rem;
+  font-size: clamp(3.2rem, 8vw, 7rem);
+}
+
+.sb-logline {
+  max-width: 30em;
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.sb-scene {
+  max-width: 34em;
+  margin-top: 1rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.sb-facts {
+  max-width: 40rem;
+  margin-top: 2rem;
+}
+
+.sb-facts > div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.sb-facts dt {
+  color: var(--muted);
+}
+
+.sb-facts dd {
+  color: var(--ink);
+}
+
+.sb-making {
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+
+.sb-making-title {
+  max-width: 18em;
+  margin-bottom: 2rem;
+  font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.sb-row {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  gap: 1.2rem clamp(1.5rem, 4vw, 4rem);
+  padding: 1.8rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.sb-row h4 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.sb-row-copy p {
+  margin-top: 0.5rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.sb-strip {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.sb-strip.is-faces {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.sb-strip.is-sheets {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sb-strip li {
+  position: relative;
+}
+
+.sb-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+/* Rejected tests stay visible but step back; the kept face is named. */
+.is-faces li:not(.is-locked) img {
+  opacity: 0.42;
+  filter: grayscale(1);
+}
+
+.sb-tag {
+  position: absolute;
+  left: 0.4rem;
+  bottom: 0.4rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--r-pill);
+  background: #f3efe6;
+  color: #23231f;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .sb-hero,
+  .sb-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sb-player {
+    margin-inline: auto;
+  }
+}
+
+/* Phones: the strips swipe sideways instead of shrinking to stamps. */
+@media (max-width: 620px) {
+  .sb-strip,
+  .sb-strip.is-faces,
+  .sb-strip.is-sheets {
+    display: flex;
+    overflow-x: auto;
+    margin-inline: calc(var(--space-gutter) * -1);
+    padding-inline: var(--space-gutter);
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--space-gutter);
+  }
+
+  .sb-strip li {
+    flex: 0 0 36%;
+    scroll-snap-align: start;
+  }
+
+  .sb-strip.is-faces li {
+    flex-basis: 27%;
+  }
+
+  .sb-strip.is-sheets li {
+    flex-basis: 82%;
+  }
+}
+
+.pillar-list a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.pillar-list a:hover {
+  color: var(--accent);
+}

@@ -24,7 +24,7 @@ type Pillar = {
     role: string;
     figure: FigureKind;
     body: string;
-    highlights: string[];
+    highlights: (string | { text: string; href: string })[];
     thumbs: { src: string; alt: string }[];
     cta: string;
 };
@@ -59,14 +59,14 @@ const PILLARS: Pillar[] = [
         figure: 'film',
         body: `Paid motion graphics built in code, full self-initiated ad campaigns, and cinematic AI film. ${STUDIO.length} pieces, ${videoCount} of them video.`,
         highlights: [
+            { text: 'Same Blood: an AI micro-drama in production, watch scene 1', href: '#/motion/same-blood' },
             'Ziafam: five commissioned motion graphics, rendered from React',
             'Golden Morn and Ashion: complete campaigns, film plus stills',
-            'Characters and cinematic shots held consistent from frame to frame',
         ],
         thumbs: [
             { src: '/studio/mg-ctrl-z.webp', alt: 'Ctrl+Z motion graphic' },
             { src: '/studio/goldenmorn-ad.webp', alt: 'Golden Morn ad' },
-            { src: '/studio/shae-ad2.webp', alt: 'Shae ad' },
+            { src: '/studio/same-blood-s1.webp', alt: 'Same Blood, scene 1' },
         ],
         cta: 'Open the studio',
     },
@@ -123,9 +123,17 @@ export function Pillars() {
                         <span className="mono-label">{p.role}</span>
                         <p className="pillar-body">{p.body}</p>
                         <ul className="pillar-list">
-                            {p.highlights.map(h => (
-                                <li key={h}>{h}</li>
-                            ))}
+                            {p.highlights.map(h =>
+                                typeof h === 'string' ? (
+                                    <li key={h}>{h}</li>
+                                ) : (
+                                    <li key={h.href}>
+                                        <a href={h.href} onMouseEnter={playTick} onClick={playClick}>
+                                            {h.text}
+                                        </a>
+                                    </li>
+                                )
+                            )}
                         </ul>
                         <a href={PAGE_HREF[p.key]} className="btn btn-primary" onMouseEnter={playTick} onClick={playClick}>
                             {p.cta} <span aria-hidden>→</span>

@@ -75,6 +75,8 @@ export const STUDIO: StudioItem[] = [
 
     /* Short-form character and narrative pieces. */
     { id: 'napoleon-cafe', title: 'Napoleon at a Paris café', cat: 'Characters', model: 'AI video', kind: 'video', shape: 'tall', note: 'Napoleon in full uniform at a modern street café, talking to camera before a sip of espresso. Native dialogue audio, with a busy Paris street held behind him.' },
+    /* Also featured on its own above the grid (components/SameBlood.tsx). */
+    { id: 'same-blood-s1', title: 'Same Blood — episode 1, scene 1', cat: 'Cinematic', model: 'HappyWan · ElevenLabs', kind: 'video', shape: 'tall', note: 'The opening scene of my micro-drama, 2:04. Two sisters, one shared bedroom and an email from the City. Cast, voiced and cut from six clips.' },
     { id: 'kill-switch-ep1', title: 'Kill Switch — episode 1 (rough cut)', cat: 'Cinematic', model: 'AI video', kind: 'video', shape: 'wide', note: 'A 76s opening scene for a short series: three characters around a podcast table at night, cut across wide, single and over-the-shoulder angles with the same faces held shot to shot.' },
 
     /* Golden Morn — a self-initiated campaign for Nestlé's maize-and-soya
