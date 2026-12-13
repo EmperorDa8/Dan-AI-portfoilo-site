@@ -68,6 +68,10 @@ export const STUDIO: StudioItem[] = [
     { id: 'mg-the-office', title: 'The Office', cat: 'Motion GFX', model: 'Code-built', kind: 'video', shape: 'tall', client: 'Ziafam', note: 'A small office diorama where tech problems get fixed one by one. The camera pulls back into the "O" of the company name.' },
     { id: 'mg-ndpc', title: 'My reaction to NDPC fines', cat: 'Motion GFX', model: 'Code-built', kind: 'video', shape: 'tall', client: 'Ziafam', note: 'A cartoon boss reacting to real Nigerian Data Protection Act fine figures, in the reaction format that was trending in 2026.' },
 
+    /* Ocatoma — self-initiated spec ad; the film carries its own "not affiliated"
+       line as well as the footnote under the grid. Tooling was not recorded. */
+    { id: 'ocatoma-forecast', title: 'Ocatoma beanie — "Your dog doesn\'t check the forecast."', cat: 'Spec ads', model: 'AI video', kind: 'video', shape: 'tall', note: 'A 21s spec ad for a winter beanie with a brim and ear flaps. A dog waits at the door, its owner reaches for the hat, and they walk out into the snow. The same man, dog and product hold from shot to shot, and it ends on the pack shot.' },
+
     /* Shae — two 9:16 ads for a morning-routine wellness app. Tooling was not
        recorded, so the badges say so rather than guessing. */
     { id: 'shae-ad2', title: 'Shae — "What your body needs this morning"', cat: 'Spec ads', model: 'AI video', kind: 'video', shape: 'tall', note: 'A 26s morning told through lock-screen notifications, 06:00 to 09:00: water before coffee, a window to move, four slow breaths, breakfast for your type, ten minutes of light. Five people, one consistent look, and it ends on the wordmark.' },
