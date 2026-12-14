@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { getLenis } from '../lib/scroll';
 import { playClick, playTick } from '../sound';
 
 /**
@@ -6,13 +7,30 @@ import { playClick, playTick } from '../sound';
  *
  * It gets its own section rather than a tile because it is a different kind of
  * claim: not one good shot but a written, cast and edited scene. The player
- * carries the scene; the rows under it show how the same two faces survive six
- * clips, using the actual working files (rejected face tests included).
+ * carries the scenes; the rows under it show how the same two faces survive
+ * every clip, using the actual working files (rejected face tests included).
+ *
+ * A new scene is one more entry in SCENES, plus the Status line in FACTS.
  *
  * Shareable at #/motion/same-blood.
  */
 
 const DIR = '/studio/same-blood';
+
+const SCENES = [
+    {
+        id: 'same-blood-s1',
+        label: 'Scene 1',
+        runtime: '2:04',
+        note: "Violet wakes to an email that could change everything. Tracy won't look at her own phone.",
+    },
+    {
+        id: 'same-blood-s2',
+        label: 'Scene 2',
+        runtime: '1:25',
+        note: "Burnt toast, a voice note to Mum, and Tracy alone with Dad's photo.",
+    },
+];
 
 const FACES = [
     { id: 'tracy-a', name: 'Tracy', locked: true },
@@ -26,46 +44,65 @@ const FACES = [
 
 const FACTS = [
     ['Format', 'Vertical 9:16, five-episode series'],
-    ['Status', 'Episode 1, scene 1 cut. Scene 2 in progress'],
+    ['Status', 'Episode 1: two of six scenes cut'],
     ['My part', 'Story, script, casting, direction, voices, edit'],
     ['Tools', 'Soul 2.0, Nano Banana Pro, HappyWan, ElevenLabs, FilmCraft'],
 ];
 
 export function SameBlood() {
+    const playerRef = useRef<HTMLDivElement>(null);
     const videoRef = useRef<HTMLVideoElement>(null);
+    const [current, setCurrent] = useState(0);
     const [started, setStarted] = useState(false);
+    const scene = SCENES[current];
 
-    const start = () => {
+    const play = (i: number) => {
         playClick();
         setStarted(true);
-        const v = videoRef.current;
-        if (!v) return;
-        v.controls = true;
-        v.focus();
-        void v.play().catch(() => {});
+        if (i === current) void videoRef.current?.play().catch(() => {});
+        // Otherwise the new scene's <video> mounts with autoPlay set.
+        else setCurrent(i);
+
+        // On phones the picker sits below the player, so bring it back.
+        const el = playerRef.current;
+        if (!el || el.getBoundingClientRect().top >= 0) return;
+        const lenis = getLenis();
+        if (lenis) lenis.scrollTo(el, { offset: -90 });
+        else el.scrollIntoView({ block: 'center' });
+    };
+
+    // A finished scene hands over to the next one's play button; nothing
+    // starts on its own.
+    const handleEnded = () => {
+        if (current + 1 >= SCENES.length) return;
+        setStarted(false);
+        setCurrent(current + 1);
     };
 
     return (
         <section className="sb-section" id="same-blood" aria-labelledby="sb-title">
             <div className="sb-hero">
-                <div className="sb-player">
+                <div className="sb-player" ref={playerRef}>
                     <video
+                        key={scene.id}
                         ref={videoRef}
-                        src="/studio/same-blood-s1.mp4"
-                        poster="/studio/same-blood-s1.webp"
+                        src={`/studio/${scene.id}.mp4`}
+                        poster={`/studio/${scene.id}.webp`}
+                        autoPlay={started}
                         preload="none"
                         playsInline
                         controls={started}
                         onPlay={() => setStarted(true)}
-                        aria-label="Same Blood, episode 1, scene 1"
+                        onEnded={handleEnded}
+                        aria-label={`Same Blood, episode 1, ${scene.label.toLowerCase()}`}
                     />
                     {!started && (
-                        <button type="button" className="sb-play" onClick={start} onMouseEnter={playTick}>
+                        <button type="button" className="sb-play" onClick={() => play(current)} onMouseEnter={playTick}>
                             <span className="sb-play-icon" aria-hidden>
                                 ▶
                             </span>
                             <span>
-                                Play scene 1 <small>2:04, with sound</small>
+                                Play {scene.label.toLowerCase()} <small>{scene.runtime}, with sound</small>
                             </span>
                         </button>
                     )}
@@ -82,10 +119,26 @@ export function SameBlood() {
                         Two British-Nigerian sisters fight their way out of a South London estate and into a glass tower
                         in the City, then lose each other over the one man they both fall for.
                     </p>
-                    <p className="sb-scene">
-                        In the opening scene, Violet wakes to an email that could change everything, and Tracy
-                        won&apos;t look at her own phone.
-                    </p>
+                    <ul className="sb-scenes" aria-label="Episode 1 scenes">
+                        {SCENES.map((sc, i) => (
+                            <li key={sc.id}>
+                                <button
+                                    type="button"
+                                    aria-current={i === current ? 'true' : undefined}
+                                    onClick={() => play(i)}
+                                    onMouseEnter={playTick}
+                                >
+                                    <img src={`/studio/${sc.id}.webp`} alt="" width={720} height={1280} loading="lazy" decoding="async" />
+                                    <span>
+                                        <strong>
+                                            {sc.label} <small>{sc.runtime}</small>
+                                        </strong>
+                                        {sc.note}
+                                    </span>
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
                     <dl className="sb-facts">
                         {FACTS.map(([k, v]) => (
                             <div key={k}>
@@ -145,14 +198,17 @@ export function SameBlood() {
 
                 <div className="sb-row">
                     <div className="sb-row-copy">
-                        <h4>Build the room once</h4>
-                        <p>An empty bedroom from three angles, so the window, the beds and Dad&apos;s photo never move.</p>
+                        <h4>Build each room once</h4>
+                        <p>Every set starts empty, from three angles, so the furniture and Dad&apos;s photo hold still from shot to shot.</p>
                     </div>
-                    <ul className="sb-strip is-tall is-three">
+                    <ul className="sb-strip is-tall is-rooms">
                         {[
                             ['room-master', 'Empty bedroom seen from the doorway'],
                             ['room-coverage', 'Empty bedroom seen across the beds'],
-                            ['room-windowsill', "Dad's framed photo on the windowsill"],
+                            ['room-windowsill', "Dad's framed photo on the bedroom windowsill"],
+                            ['kitchen-master', 'Empty kitchen looking towards the window'],
+                            ['kitchen-reverse', 'Empty kitchen looking back to the door'],
+                            ['kitchen-shelf', "Dad's framed photo on the kitchen shelf"],
                         ].map(([f, alt]) => (
                             <li key={f}>
                                 <img src={`${DIR}/${f}.webp`} alt={alt} width={420} height={752} loading="lazy" decoding="async" />
@@ -164,7 +220,7 @@ export function SameBlood() {
                 <div className="sb-row">
                     <div className="sb-row-copy">
                         <h4>Approve stills before video</h4>
-                        <p>Five storyboard frames, signed off before any clip was generated. The scene was cut from six clips.</p>
+                        <p>Scene 1&apos;s five storyboard frames, signed off before any clip was generated. The finished scene was cut from six.</p>
                     </div>
                     <ul className="sb-strip is-tall">
                         {[

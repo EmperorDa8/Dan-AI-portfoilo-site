@@ -111,7 +111,7 @@ export function MotionPage() {
                         Motion. <em>Every frame is mine.</em>
                     </>
                 }
-                lede="Client motion graphics built in code, self-initiated ad campaigns and cinematic AI film. Start with the 21-second reel, then watch the first scene of Same Blood, the micro-drama I'm making now."
+                lede="Client motion graphics built in code, self-initiated ad campaigns and cinematic AI film. Start with the 21-second reel, then watch the first two scenes of Same Blood, the micro-drama I'm making now."
             />
             <Reel />
             <div className="screening">

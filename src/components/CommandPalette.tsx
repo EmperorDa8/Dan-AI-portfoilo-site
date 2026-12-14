@@ -41,7 +41,7 @@ export function CommandPalette() {
             { id: 's-prompt-systems', group: 'Go to', label: 'Case study — prompts as production systems', run: () => go('#/build', 'case-prompt-systems') },
             { id: 's-stack', group: 'Go to', label: 'Tech stack', run: () => go('#/build', 'stack') },
             { id: 's-studio', group: 'Go to', label: '02 Motion — AI video & images', run: () => go('#/motion') },
-            { id: 's-same-blood', group: 'Go to', label: 'Same Blood — AI micro-drama, scene 1', run: () => go('#/motion', 'same-blood') },
+            { id: 's-same-blood', group: 'Go to', label: 'Same Blood — AI micro-drama', run: () => go('#/motion', 'same-blood') },
             { id: 's-music', group: 'Go to', label: '03 Music — play the tracks', run: () => go('#/music') },
             { id: 's-bio', group: 'Go to', label: 'About', run: () => go('#/', 'bio') },
             { id: 's-exp', group: 'Go to', label: 'Experience & credentials', run: () => go('#/', 'credentials') },

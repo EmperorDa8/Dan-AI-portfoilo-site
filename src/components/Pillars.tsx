@@ -59,7 +59,7 @@ const PILLARS: Pillar[] = [
         figure: 'film',
         body: `Paid motion graphics built in code, full self-initiated ad campaigns, and cinematic AI film. ${STUDIO.length} pieces, ${videoCount} of them video.`,
         highlights: [
-            { text: 'Same Blood: an AI micro-drama in production, watch scene 1', href: '#/motion/same-blood' },
+            { text: 'Same Blood: an AI micro-drama in production, watch the first two scenes', href: '#/motion/same-blood' },
             'Ziafam: five commissioned motion graphics, rendered from React',
             'Golden Morn and Ashion: complete campaigns, film plus stills',
         ],
