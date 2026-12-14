@@ -32,6 +32,7 @@ const FILTERS: ('All' | StudioCat)[] = [
 const FEATURED = [
     'mg-ctrl-z',
     'goldenmorn-ad',
+    'ocatoma-forecast',
     'mg-personal-best',
     'ashion-ad',
     'one-more-day-video',
@@ -39,7 +40,6 @@ const FEATURED = [
     'go-well-video',
     'goldenmorn-yours',
     'puffy-ad',
-    'ashion-orange',
     'king',
     'mg-ndpc',
 ];
