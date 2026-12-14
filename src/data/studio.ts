@@ -68,6 +68,17 @@ export const STUDIO: StudioItem[] = [
     { id: 'mg-the-office', title: 'The Office', cat: 'Motion GFX', model: 'Code-built', kind: 'video', shape: 'tall', client: 'Ziafam', note: 'A small office diorama where tech problems get fixed one by one. The camera pulls back into the "O" of the company name.' },
     { id: 'mg-ndpc', title: 'My reaction to NDPC fines', cat: 'Motion GFX', model: 'Code-built', kind: 'video', shape: 'tall', client: 'Ziafam', note: 'A cartoon boss reacting to real Nigerian Data Protection Act fine figures, in the reaction format that was trending in 2026.' },
 
+    /* SerlinoLab night cream — three self-initiated spec ads, each a different
+       idea for the same bottle. The films carry their own "not affiliated" line
+       as well as the footnote under the grid. Tools as listed by Dan. */
+    { id: 'serlino-statue', title: 'SerlinoLab — "Still does his neck."', cat: 'Spec ads', model: 'HappyWan', kind: 'video', shape: 'tall', note: 'A 15s spec ad for a night face cream. The guard leaves the museum, a marble bust starts to crack, and it reaches for the bottle. Then the torch comes back and it holds its pose. "Two thousand years old. Still does his neck." Tools for the series: HappyWan, Magi 2, ElevenLabs, Remotion, HyperFrames and Claude.' },
+    { id: 'serlino-hidden-gift', title: 'SerlinoLab — "Where she hid it"', cat: 'Spec ads', model: 'HappyWan', kind: 'video', shape: 'tall', note: 'A 20s Christmas gift ad told over five days. She hides the bottle in his golf bag, his loafer, his newspaper and the coffee tin, until he gives in at 11.48 p.m. The same man and bottle hold across every room. Tools for the series: HappyWan, Magi 2, ElevenLabs, Remotion, HyperFrames and Claude.' },
+    { id: 'serlino-le-marche', title: 'SerlinoLab — the Le Marche giant', cat: 'Spec ads', model: 'HappyWan', kind: 'video', shape: 'tall', note: 'A 10s surreal outdoor idea: a bottle as tall as the olive trees, a farmer passing on his tractor, and one "coin-sized amount" landing in the grass. Tools for the series: HappyWan, Magi 2, ElevenLabs, Remotion, HyperFrames and Claude.' },
+
+    /* Automotive spots, generated in Google Flow. */
+    { id: 'ivm-granite', title: 'IVM Granite — desert commercial', cat: 'Spec ads', model: 'Flow Omni 1.2', kind: 'video', shape: 'wide', note: 'A 10s truck spot built from macro details: water running off the badge, the suspension working, sand off the tyre, sky in the paintwork. Only then the whole truck, and a dune at sunset.' },
+    { id: 'red-truck-canyon', title: 'Red pickup — canyon run', cat: 'Spec ads', model: 'Flow Omni 1.2', kind: 'video', shape: 'tall', note: 'A 10s vertical spot: a driver at the wheel, a river crossing, gravel off the tyre and a run to the canyon edge. It opens and closes on the same face.' },
+
     /* Ocatoma — self-initiated spec ad; the film carries its own "not affiliated"
        line as well as the footnote under the grid. Tooling was not recorded. */
     { id: 'ocatoma-forecast', title: 'Ocatoma beanie — "Your dog doesn\'t check the forecast."', cat: 'Spec ads', model: 'AI video', kind: 'video', shape: 'tall', note: 'A 21s spec ad for a winter beanie with a brim and ear flaps. A dog waits at the door, its owner reaches for the hat, and they walk out into the snow. The same man, dog and product hold from shot to shot, and it ends on the pack shot.' },
