@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
     DRIVE_FOLDER,
@@ -206,11 +207,16 @@ export function Studio() {
                 </a>
             </p>
 
-            <AnimatePresence>
-                {open !== null && (
-                    <Lightbox items={items} index={open} setIndex={setOpen} onClose={() => setOpen(null)} />
-                )}
-            </AnimatePresence>
+            {/* Rendered on <body>: inside the dark chapter it inherits that
+                section's flipped colour tokens and sits under the nav and dock. */}
+            {createPortal(
+                <AnimatePresence>
+                    {open !== null && (
+                        <Lightbox items={items} index={open} setIndex={setOpen} onClose={() => setOpen(null)} />
+                    )}
+                </AnimatePresence>,
+                document.body
+            )}
         </section>
     );
 }

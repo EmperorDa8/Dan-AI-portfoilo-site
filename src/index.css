@@ -3485,6 +3485,7 @@ img, video {
   inset: 0;
   z-index: 1000;
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   padding: 4.5rem 5rem 2rem;
   background: rgba(20, 20, 18, 0.9);
@@ -3496,13 +3497,17 @@ img, video {
   gap: 1rem;
   max-width: min(1100px, 100%);
   max-height: 100%;
+  /* Long notes scroll here rather than running off the screen. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
 }
 
 .lightbox-figure video,
 .lightbox-figure img {
   display: block;
   max-width: 100%;
-  max-height: calc(100vh - 13rem);
+  max-height: calc(100vh - 17rem);
   margin-inline: auto;
   border-radius: var(--r-card);
   background: #000;
@@ -3717,13 +3722,23 @@ img, video {
   }
 
   .lightbox {
-    padding: 4rem 16px 5.5rem;
+    padding: 5rem 16px 1rem;
   }
 
+  .lightbox-figure video,
+  .lightbox-figure img {
+    max-height: calc(100svh - 15rem);
+  }
+
+  /* Arrows share the top row with close, so nothing covers the notes. */
   .lightbox-btn.is-prev,
   .lightbox-btn.is-next {
-    top: auto;
-    bottom: 1.2rem;
+    top: 1.2rem;
+  }
+
+  .lightbox-btn.is-next {
+    right: auto;
+    left: 4.8rem;
   }
 
   .lightbox-figure figcaption {
