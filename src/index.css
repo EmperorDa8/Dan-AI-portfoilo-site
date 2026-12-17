@@ -6083,6 +6083,12 @@ img, video {
   color: var(--ink);
 }
 
+.sb-facts dd a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .sb-making {
   margin-top: clamp(4rem, 9vw, 7rem);
 }

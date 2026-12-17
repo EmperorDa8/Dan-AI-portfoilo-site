@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { getLenis } from '../lib/scroll';
 import { playClick, playTick } from '../sound';
 
@@ -11,6 +11,7 @@ import { playClick, playTick } from '../sound';
  * every clip, using the actual working files (rejected face tests included).
  *
  * A new scene is one more entry in SCENES, plus the Status line in FACTS.
+ * The full episode goes out on ASH TV, Dan's channel on RadTV.
  *
  * Shareable at #/motion/same-blood.
  */
@@ -30,6 +31,18 @@ const SCENES = [
         runtime: '1:25',
         note: "Burnt toast, a voice note to Mum, and Tracy alone with Dad's photo.",
     },
+    {
+        id: 'same-blood-s3',
+        label: 'Scene 3',
+        runtime: '1:41',
+        note: 'First day. Auntie Okonjo on the walkway, a promise on the top deck, and the tower at the end of the ride.',
+    },
+    {
+        id: 'same-blood-s4',
+        label: 'Scene 4',
+        runtime: '1:01',
+        note: 'The graduate desk, and Jason Adebayo. Violet is the fun one; Tracy reads the emails.',
+    },
 ];
 
 const FACES = [
@@ -42,11 +55,20 @@ const FACES = [
     { id: 'violet-c', name: 'Violet', locked: false },
 ];
 
-const FACTS = [
+const FACTS: [string, ReactNode][] = [
     ['Format', 'Vertical 9:16, five-episode series'],
-    ['Status', 'Episode 1: two of six scenes cut'],
+    ['Status', 'Episode 1: four of six scenes cut'],
+    [
+        'Full episode',
+        <>
+            Episode 1 in full is coming to ASH TV, my channel on{' '}
+            <a href="https://radtv.com" target="_blank" rel="noopener noreferrer">
+                RadTV ↗
+            </a>
+        </>,
+    ],
     ['My part', 'Story, script, casting, direction, voices, edit'],
-    ['Tools', 'Soul 2.0, Nano Banana Pro, HappyWan, ElevenLabs, FilmCraft'],
+    ['Tools', 'Soul 2.0, Nano Banana Pro, GPT Image 2.5, HappyWan, ElevenLabs, FilmCraft'],
 ];
 
 export function SameBlood() {

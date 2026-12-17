@@ -93,6 +93,8 @@ export const STUDIO: StudioItem[] = [
     /* Also featured on its own above the grid (components/SameBlood.tsx). */
     { id: 'same-blood-s1', title: 'Same Blood — episode 1, scene 1', cat: 'Cinematic', model: 'HappyWan · ElevenLabs', kind: 'video', shape: 'tall', note: 'The opening scene of my micro-drama, 2:04. Two sisters, one shared bedroom and an email from the City. Cast, voiced and cut from six clips.' },
     { id: 'same-blood-s2', title: 'Same Blood — episode 1, scene 2', cat: 'Cinematic', model: 'HappyWan · ElevenLabs', kind: 'video', shape: 'tall', note: "The kitchen, the same morning, 1:25. Burnt toast, a voice note to Mum, and Tracy alone with Dad's photo. Cut from five clips." },
+    { id: 'same-blood-s3', title: 'Same Blood — episode 1, scene 3', cat: 'Cinematic', model: 'HappyWan · ElevenLabs', kind: 'video', shape: 'tall', note: "First day, 1:41. Auntie Okonjo stops the sisters on the walkway, Violet asks for a promise on the top deck of the bus, and the tower in the City is waiting at the end. Cut from five clips." },
+    { id: 'same-blood-s4', title: 'Same Blood — episode 1, scene 4', cat: 'Cinematic', model: 'HappyWan · ElevenLabs', kind: 'video', shape: 'tall', note: 'The lobby and the lift, 1:01. Lanyards at the graduate desk, and the sisters meet Jason Adebayo. Cut from four clips.' },
     { id: 'kill-switch-ep1', title: 'Kill Switch — episode 1 (rough cut)', cat: 'Cinematic', model: 'AI video', kind: 'video', shape: 'wide', note: 'A 76s opening scene for a short series: three characters around a podcast table at night, cut across wide, single and over-the-shoulder angles with the same faces held shot to shot.' },
 
     /* Golden Morn — a self-initiated campaign for Nestlé's maize-and-soya
