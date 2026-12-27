@@ -5373,6 +5373,10 @@ img, video {
   color: #23231f;
 }
 
+.studio-tile .studio-new {
+  color: #2f6b60;
+}
+
 .studio-tile .studio-title {
   color: #faf8f3;
 }

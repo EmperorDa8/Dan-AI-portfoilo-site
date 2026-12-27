@@ -27,10 +27,14 @@ const FILTERS: ('All' | StudioCat)[] = [
 
 // Most tiles live in /studio; the music videos are referenced where they
 // already sit beside their tracks rather than being copied in.
-/* The curated default view, in order. Ziafam is a paying client, so its work
-   leads; then the two full campaigns, the music videos and the best single
+/* The curated default view, in order. The newest work leads, then Ziafam as the
+   paying client, then the two full campaigns, the music videos and the best single
    pieces. */
 const FEATURED = [
+    'out-of-body',
+    'ai-2026',
+    'sahara-chase',
+    'light-blue-high-tide',
     'mg-ctrl-z',
     'goldenmorn-ad',
     'ocatoma-forecast',
@@ -62,7 +66,7 @@ export function Studio() {
 
     /* The default view is curated. Fifty-odd tiles meant the best work competed
        with the average work and nobody reached either; a reviewer gets about a
-       minute. Paid work leads, then the strongest of the rest. Every piece is
+       minute. The newest work leads, then paid work, then the strongest of the rest. Every piece is
        still one click away. */
     const items = useMemo(() => {
         if (filter !== 'All') return STUDIO.filter(s => s.cat === filter);
@@ -278,7 +282,7 @@ function StudioTile({ item, onOpen }: { item: StudioItem; onOpen: () => void }) 
                 playClick();
                 onOpen();
             }}
-            aria-label={`${item.title} — ${item.model}. Open ${item.kind}.`}
+            aria-label={`${item.isNew ? 'New: ' : ''}${item.title} — ${item.model}. Open ${item.kind}.`}
         >
             <img src={poster(item)} alt="" loading="lazy" decoding="async" />
             {item.kind === 'video' && armed && (
@@ -294,7 +298,10 @@ function StudioTile({ item, onOpen }: { item: StudioItem; onOpen: () => void }) 
                     onPause={() => setPlaying(false)}
                 />
             )}
-            <span className="studio-badge mono-label">{item.model}</span>
+            <span className="studio-badge mono-label">
+                {item.isNew && <strong className="studio-new">New · </strong>}
+                {item.model}
+            </span>
             {item.kind === 'video' && (
                 <span className="studio-play" aria-hidden>
                     {playing ? '■' : '▶'}
