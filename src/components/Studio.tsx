@@ -31,6 +31,10 @@ const FILTERS: ('All' | StudioCat)[] = [
    paying client, then the two full campaigns, the music videos and the best single
    pieces. */
 const FEATURED = [
+    'take-the-sound-away',
+    'where-you-stand',
+    'xamio-timetable',
+    'xamio-how-i-made-it',
     'out-of-body',
     'ai-2026',
     'sahara-chase',

@@ -36,7 +36,7 @@ export type StudioItem = {
    rendered from code rather than prompted as footage, which is the whole point
    of separating them out. */
 export const MOTION_GFX_INTRO =
-    'I make video two ways. I prompt models for footage, and I build motion graphics in code. This is the second way. The five Ziafam pieces were commissioned, and each is React or HTML animated frame by frame, rendered with Remotion or HyperFrames, and cut to music I synthesized myself so there is nothing to license. The 2026 AI explainer is my own.';
+    'I make video two ways. I prompt models for footage, and I build motion graphics in code. This is the second way. The five Ziafam pieces were commissioned, and each is React or HTML animated frame by frame, rendered with Remotion or HyperFrames, and cut to music I synthesized myself so there is nothing to license. The rest are my own, including the two Xamio films, a film drawn entirely by its own soundtrack, and the 2026 AI explainer.';
 
 export const MOTION_GFX_TOOLS = 'Remotion · HyperFrames · GSAP · Python · ffmpeg';
 
@@ -60,12 +60,20 @@ const MUSIC_VIDEOS: StudioItem[] = TRACKS.filter(t => t.video).map(t => ({
 }));
 
 export const STUDIO: StudioItem[] = [
-    /* Latest work, December 2026. Tooling was not recorded, so the badges name
+    /* Newest work, 29 December 2026. Self-initiated, no client. The sound film's
+       claim was checked: its left and right channels, plotted as X and Y, redraw
+       the picture. Keep its audio in stereo when re-encoding. */
+    { id: 'take-the-sound-away', title: 'Take the sound away', cat: 'Motion GFX', model: 'Drawn by sound', kind: 'video', shape: 'tall', isNew: true, note: 'A 43s film where the picture is the sound. The left and right speakers steer one dot of light, and it draws a bus, a bridge, a city and a face that talks. "Nobody taught me either. I learned this in Lagos, one line at a time." Watch it with the sound on.' },
+    { id: 'where-you-stand', title: 'Where you stand', cat: 'Motion GFX', model: 'Motion graphics', kind: 'video', shape: 'tall', isNew: true, note: 'A 35s self-portrait made of ten thousand hanging blocks. From one spot they are a face. Step aside and they become a Lagos bus, a running horse, a code window, an eye. "People ask me if I\'m an engineer or a creative. Depends where you\'re standing."' },
+    { id: 'xamio-timetable', title: 'Step inside your timetable — Xamio', cat: 'Motion GFX', model: 'Code-built', kind: 'video', shape: 'tall', isNew: true, note: 'A 21s product film for my own app, Xamio. The camera falls into a fourteen-page exam timetable, finds your six papers and brings them out on one card.' },
+    { id: 'xamio-how-i-made-it', title: 'How I made it — the Xamio film', cat: 'Motion GFX', model: 'Code-built', kind: 'video', shape: 'tall', isNew: true, note: 'A 21s look behind the timetable film. There is no footage in it. The screen splits in three: the code, what it builds, and what you see. Because it is code, it also runs live with your own timetable inside.' },
+
+    /* Earlier in December 2026. Tooling was not recorded, so the badges name
        the format rather than guessing a model. */
-    { id: 'out-of-body', title: 'Out of body', cat: 'Cinematic', model: 'AI video', kind: 'video', shape: 'wide', isNew: true, note: 'A 38s sci-fi short in widescreen. A man leaves his sleeping body, is pulled through a tunnel of cloud and wakes above the Earth, facing a vast machine. Then his hands start to glow. The same face holds from the bedroom to orbit.' },
-    { id: 'sahara-chase', title: 'Sahara chase', cat: 'Cinematic', model: '3D animation', kind: 'video', shape: 'wide', isNew: true, note: 'A 25s silent action scene. A rider on a black and gold horse runs from floating robot dogs across the dunes. At the shoreline he climbs down, turns, and becomes a giant made of lightning.' },
-    { id: 'ai-2026', title: 'AI in 2026 — who should decide?', cat: 'Motion GFX', model: 'Motion graphics', kind: 'video', shape: 'tall', isNew: true, note: 'A 2:18 explainer on the year in AI: the fear, the jobs and the promises. Moving type, 3D charts of survey results, AI-generated scenes and news clips, with sources and generated scenes labelled on screen. Researched and edited with Claude.' },
-    { id: 'light-blue-high-tide', title: 'Light Blue — "Keep the sea at your desk."', cat: 'Spec ads', model: 'AI video', kind: 'video', shape: 'tall', isNew: true, note: 'A 12s spec ad for a Dolce&Gabbana fragrance. At 4:47pm a work friend holds the bottle cap to your ear like a seashell, then the tide comes in over the desk. Made to be watched with the sound on.' },
+    { id: 'out-of-body', title: 'Out of body', cat: 'Cinematic', model: 'AI video', kind: 'video', shape: 'wide', note: 'A 38s sci-fi short in widescreen. A man leaves his sleeping body, is pulled through a tunnel of cloud and wakes above the Earth, facing a vast machine. Then his hands start to glow. The same face holds from the bedroom to orbit.' },
+    { id: 'sahara-chase', title: 'Sahara chase', cat: 'Cinematic', model: '3D animation', kind: 'video', shape: 'wide', note: 'A 25s silent action scene. A rider on a black and gold horse runs from floating robot dogs across the dunes. At the shoreline he climbs down, turns, and becomes a giant made of lightning.' },
+    { id: 'ai-2026', title: 'AI in 2026 — who should decide?', cat: 'Motion GFX', model: 'Motion graphics', kind: 'video', shape: 'tall', note: 'A 2:18 explainer on the year in AI: the fear, the jobs and the promises. Moving type, 3D charts of survey results, AI-generated scenes and news clips, with sources and generated scenes labelled on screen. Researched and edited with Claude.' },
+    { id: 'light-blue-high-tide', title: 'Light Blue — "Keep the sea at your desk."', cat: 'Spec ads', model: 'AI video', kind: 'video', shape: 'tall', note: 'A 12s spec ad for a Dolce&Gabbana fragrance. At 4:47pm a work friend holds the bottle cap to your ear like a seashell, then the tide comes in over the desk. Made to be watched with the sound on.' },
 
     ...MUSIC_VIDEOS,
 
